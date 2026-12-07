@@ -1,0 +1,56 @@
+# Path-based PR auto-labeling for actions/labeler@v5
+# Copy to: <target-repo>/.github/labeler.yml
+# Customize the globs below to match your project's sensitive and low-risk paths.
+
+# High-risk paths: ANY single matching file escalates the PR to review:ask.
+"review:ask":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/migrations/**"
+          - "**/migration/**"
+          - "**/prisma/schema.prisma"
+          - "**/drizzle/**"
+          - "**/schema.sql"
+          - "**/auth/**"
+          - "**/authentication/**"
+          - "**/authorization/**"
+          - "**/security/**"
+          - "**/permissions/**"
+          - "**/payment/**"
+          - "**/payments/**"
+          - "**/billing/**"
+          - "**/checkout/**"
+          - "**/ledger/**"
+          - "infra/**"
+          - "**/infra/**"
+          - "terraform/**"
+          - "**/*.tf"
+          - ".github/workflows/**"
+          - "**/contracts/**"
+          - "**/openapi*.yml"
+          - "**/openapi*.yaml"
+          - "**/openapi*.json"
+          - "**/swagger*.yml"
+          - "**/swagger*.yaml"
+          - "**/swagger*.json"
+
+# Low-risk paths: ALL changed files must match to qualify automatically for review:ship.
+# (Mixing docs + application code will fall back to review:show in pr-triage.yml.)
+"review:ship":
+  - changed-files:
+      - all-globs-to-all-files:
+          - "docs/**"
+          - "**/*.md"
+          - "**/*.mdx"
+          - "**/*.test.*"
+          - "**/*.spec.*"
+          - "**/__tests__/**"
+          - "**/__mocks__/**"
+          - "**/*.stories.*"
+          - "**/*.css"
+          - "**/*.scss"
+          - "**/locales/**"
+          - "**/i18n/**"
+          - ".vscode/**"
+          - ".editorconfig"
+          - ".gitignore"

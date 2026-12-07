@@ -1,0 +1,27 @@
+[
+  {
+    "name": "review:ship",
+    "color": "0E8A16",
+    "description": "Low-risk change (docs, tests, simple UI, MVP). Merge immediately once CI passes; P0 checks only."
+  },
+  {
+    "name": "review:show",
+    "color": "1D76DB",
+    "description": "Standard feature/CRUD. Self-review with AI in Draft ([BLOCK]/[DEFER]); merge first, refine asynchronously."
+  },
+  {
+    "name": "review:ask",
+    "color": "D93F0B",
+    "description": "High-risk change (DB migration, auth, payment, infra, core contract). Strict pre-merge review required."
+  },
+  {
+    "name": "size:xl",
+    "color": "B60205",
+    "description": "Diff exceeds 400 non-generated lines. Split into stacked PRs or justify exception before review."
+  },
+  {
+    "name": "ai-reviewed",
+    "color": "5319E7",
+    "description": "Author completed AI self-review in Draft and resolved all [BLOCK] items."
+  }
+]
