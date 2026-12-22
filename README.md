@@ -1,6 +1,27 @@
-# Skill Book: Ship / Show / Ask PR Review System
+# Skill Book: AI 협업용 스킬 모음
 
-AI와 함께 개발할 때 발생하는 **PR 리뷰 병목(초기 과잉 엄격함, Nitpick 피로도, 대형 Diff, 리뷰 기준 부재)**을 해결하기 위한 **크로스 에이전트 스킬 세트(Antigravity · Claude Code · Codex 호환)**와 **GitHub 자동화 키트**입니다.
+AI 코딩 에이전트와 함께 일할 때 반복해서 겪는 문제를 줄이기 위한 **크로스 에이전트 스킬 모음(Antigravity · Claude Code · Codex 호환)**입니다. 지금은 두 묶음이 있습니다.
+
+| 묶음 | 스킬 | 푸는 문제 |
+| :--- | :--- | :--- |
+| **PR 리뷰 (Ship / Show / Ask)** | `pr-triage`, `pr-review`, `pr-workflow-bootstrap` | 초기 과잉 엄격함, Nitpick 피로도, 대형 Diff, 리뷰 기준 부재 같은 PR 리뷰 병목 |
+| **프로토타입** | `prototype` | HTML 화면 시안을 폰 홈 화면에 올려 직접 써 보기까지의 시행착오 |
+
+## 프로토타입: [`prototype`](skills/prototype/SKILL.md)
+
+HTML 화면 시안을 아이폰 홈 화면에 추가해 앱처럼 써 볼 수 있게 감싸고 배포합니다.
+
+- **만들기**: 화면 목록과 원칙을 정하고, 방향이 열려 있으면 여러 안을 한 페이지에서 비교해 고릅니다.
+- **감싸기**: `wrap.mjs`가 시안 사본에 홈 화면 웹앱 껍데기를 입힙니다. iOS가 화면 위쪽에 덮는 흐림, 화면마다 다시 그려지는 상단 막대, 고정 크기 시안의 잘림, 예전 화면이 남는 캐시 문제를 처음부터 피합니다.
+- **배포 3가지**: Tailscale(나만 보기), GitHub Pages, Cloudflare Pages. 공개되는 두 방식은 `--yes` 없이는 실제로 올리지 않습니다.
+- **검증 상태**: Tailscale 경로는 실제 아이폰에서 써 봤습니다. GitHub Pages와 Cloudflare 배포 스크립트는 드라이런만 테스트했고 실제 업로드는 아직 해 보지 않았습니다. Windows에서도 아직 실행해 보지 않았습니다. 위쪽 흐림은 iOS 26.2 시뮬레이터에서 재현되지 않아 실제 폰에서만 확인할 수 있습니다.
+
+```bash
+node skills/prototype/scripts/wrap.mjs --src <시안 폴더> --out <출력 폴더> --name "<앱 이름>" --target tailscale
+node skills/prototype/scripts/serve.mjs --root <출력 폴더> --tailscale --detach
+```
+
+아래부터는 PR 리뷰 묶음의 설명입니다.
 
 ---
 
@@ -35,7 +56,7 @@ AI와 함께 개발할 때 발생하는 **PR 리뷰 병목(초기 과잉 엄격�
 - `templates/agents/AGENTS.pr-review.md`: 대상 프로젝트의 `AGENTS.md`에 삽입할 생성 앞단 규칙 및 세션 분리 가이드
 
 ### 3. 자동화 스크립트 (`scripts/`)
-- `scripts/install-skills.mjs` (`.ps1`): 3개 스킬을 전역(`~/.agents/skills`, `~/.gemini/config/skills`) 또는 대상 프로젝트(`.agents/skills`)에 설치
+- `scripts/install-skills.mjs` (`.ps1`): 모든 스킬을 전역(`~/.agents/skills`, `~/.gemini/config/skills`) 또는 대상 프로젝트(`.agents/skills`)에 설치
 - `scripts/sync-github-labels.mjs` (`.ps1`): `gh` CLI로 대상 GitHub 리포지토리에 5개 라벨을 멱등하게 생성·업데이트
 
 ---

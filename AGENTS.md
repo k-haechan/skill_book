@@ -1,12 +1,13 @@
 # AGENTS.md — skill_book Repository Rules
 
-이 저장소는 AI 코딩 에이전트 협업 시 발생하는 PR 리뷰 병목을 해소하기 위한 **Ship / Show / Ask 스킬 북 및 GitHub 자동화 키트**입니다.
+이 저장소는 AI 코딩 에이전트와 협업할 때 쓰는 **스킬 모음**입니다. PR 리뷰 병목을 해소하는 **Ship / Show / Ask 스킬과 GitHub 자동화 키트**가 한 묶음이고, HTML 시안을 폰에서 써 보게 하는 **`prototype` 스킬**이 또 한 묶음입니다.
 
 ## Repository Conventions
 
 1. **Zero-Dependency Runtime**:
    - `scripts/` 및 `skills/*/scripts/`의 Node.js 스크립트는 외부 npm 패키지 없이 Node.js 내장 모듈(`node:fs`, `node:path`, `node:child_process`, `node:test`, `node:assert`)만 사용하는 ESM(`.mjs`)으로 작성합니다.
    - Windows PowerShell 5.1과 macOS/Linux 모두에서 동일하게 동작해야 합니다.
+   - 스크립트가 이미 설치된 명령줄 도구(`git`, `gh`, `tailscale`, `wrangler`)를 호출하는 것은 허용합니다. 스크립트가 npm 패키지를 import하거나 설치를 전제로 하는 것은 여전히 금지합니다. `npx`로 도구를 내려받아 실행하는 경로는 사용자가 옵션으로 명시했을 때만 씁니다.
 
 2. **Label Single Source of Truth (SSOT)**:
    - 모든 라벨 이름·색상·설명은 `templates/github/labels.json`을 기준으로 유지합니다.

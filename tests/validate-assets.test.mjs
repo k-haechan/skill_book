@@ -15,7 +15,7 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 
 test("all skills have valid SKILL.md frontmatter and existing relative links", () => {
   const skills = discoverSkills(path.join(REPO_ROOT, "skills"));
-  assert.deepEqual(skills, ["pr-review", "pr-triage", "pr-workflow-bootstrap"]);
+  assert.deepEqual(skills, ["pr-review", "pr-triage", "pr-workflow-bootstrap", "prototype"]);
 
   for (const skillName of skills) {
     const skillDir = path.join(REPO_ROOT, "skills", skillName);

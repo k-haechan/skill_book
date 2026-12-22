@@ -1,0 +1,9 @@
+/* prototype shell */
+html,body{margin:0;overscroll-behavior:none}
+.proto-list{font:16px/1.35 -apple-system,system-ui,sans-serif;padding:14px 20px 40px}
+.proto-list h2{font-size:13px;font-weight:650;opacity:.65;margin:22px 0 8px}
+.proto-list a{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;background:#fff;color:inherit;text-decoration:none;font-weight:600;border-bottom:1px solid #0001}
+.proto-list a:after{content:"›";opacity:.45;font-size:20px}
+.proto-list h2+a,.proto-list a:first-child{border-radius:14px 14px 0 0}
+.proto-list a:has(+h2),.proto-list a:last-child{border-radius:0 0 14px 14px;border-bottom:0}
+.proto-list h2+a:has(+h2),.proto-list h2+a:last-child,.proto-list a:only-child{border-radius:14px}
